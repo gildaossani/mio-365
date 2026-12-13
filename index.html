@@ -246,7 +246,7 @@ $("#bRegistra").onclick = async () => {
   const { data, error } = await sb.auth.signUp({ email, password, options:{ emailRedirectTo: location.href.split("#")[0] } });
   if (error) { $("#lMsg").innerHTML = `<p class="err">${error.message}</p>`; return; }
   if (data.session) { avvio(); return; }
-  $("#lMsg").innerHTML = `<p class="ok">Fatto. Controlla la tua email e clicca il link di conferma, poi torna qui ed entra.</p>`;
+  $("#lMsg").innerHTML = `<p class="ok">Fatto. Controlla la tua email e clicca il link di conferma. Se il link apre una pagina che non si carica, va bene lo stesso: l'account è confermato. Torna qui ed entra con email e password.</p>`;
 };
 $("#bReset").onclick = async () => {
   const email=$("#lEmail").value.trim();
