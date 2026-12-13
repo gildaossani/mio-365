@@ -333,6 +333,14 @@ async function vOggi(){
       el("div",{class:"azione"}, sfida.azione),
       perTe ? el("div",{class:"pertebox"}, el("b",{},"Per te"), perTe.testo) : null
     );
+    if (!perTe) {
+      const box = el("div",{class:"pertebox",style:"opacity:.75"}, el("b",{},"Per te"), "Sto preparando il consiglio su misura per te...");
+      c.append(box);
+      sb.functions.invoke("per-te", { body: { giorno: g } }).then(({ data, error }) => {
+        if (error || !data?.testo) { box.remove(); return; }
+        box.style.opacity = "1"; box.innerHTML = ""; box.append(el("b",{},"Per te"), data.testo);
+      }).catch(() => box.remove());
+    }
     if (sfida.tipo==="sam") c.append(el("button",{class:"btn sec full",style:"margin-top:1rem",onclick:()=>{samSel=settimanaSam(g);vai("sam");}},"Apri il SAM"));
     main.append(c);
   } else {
